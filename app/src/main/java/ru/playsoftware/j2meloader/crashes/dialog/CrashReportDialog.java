@@ -121,7 +121,7 @@ public final class CrashReportDialog extends AppCompatActivity implements OnClic
 			ClipboardManager cm = ContextCompat.getSystemService(this, ClipboardManager.class);
 			if (cm != null) {
 				String label = getString(R.string.app_name) + " stacktrace";
-				ClipData clip = ClipData.newPlainText(label, viewModel.getStackTrace());
+				ClipData clip = ClipData.newPlainText(label, viewModel.getCrashLog());
 				cm.setPrimaryClip(clip);
 			}
 

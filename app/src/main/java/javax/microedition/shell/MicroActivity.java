@@ -37,6 +37,7 @@ import android.text.InputType;
 import android.text.TextUtils;
 import android.text.method.DigitsKeyListener;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -46,6 +47,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 
@@ -105,6 +107,7 @@ public class MicroActivity extends AppCompatActivity {
 	private int menuKey;
 	private String appPath;
 	private ActivityMicroBinding binding;
+	private LiveLogPanel liveLogPanel;
 
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
@@ -175,6 +178,16 @@ public class MicroActivity extends AppCompatActivity {
 		menuKey = microLoader.getMenuKeyCode();
 		inputMethodManager = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
 
+		liveLogPanel = new LiveLogPanel(this);
+		FrameLayout.LayoutParams logParams = new FrameLayout.LayoutParams(
+				liveLogPanel.getInitialWidth(), liveLogPanel.getInitialHeight(),
+				Gravity.TOP | Gravity.START);
+		int logMargin = Math.round(8 * getResources().getDisplayMetrics().density);
+		logParams.setMargins(logMargin, logMargin, logMargin, logMargin);
+		binding.midletFrame.addView(liveLogPanel, logParams);
+		liveLogPanel.bringToFront();
+		liveLogPanel.start();
+
 		getOnBackPressedDispatcher().addCallback(new OnBackPressedCallback(true) {
 			@Override
 			public void handleOnBackPressed() {
@@ -191,6 +204,14 @@ public class MicroActivity extends AppCompatActivity {
 		} else {
 			AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
 		}
+	}
+
+	@Override
+	public void onDestroy() {
+		if (liveLogPanel != null) {
+			liveLogPanel.stop();
+		}
+		super.onDestroy();
 	}
 
 	@Override
