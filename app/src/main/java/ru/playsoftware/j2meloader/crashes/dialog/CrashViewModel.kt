@@ -30,12 +30,18 @@ class CrashViewModel : ViewModel() {
     private val _stackTrace: MutableLiveData<String?> = MutableLiveData()
     var stackTrace: String? = null
         private set
+    var logcat: String? = null
+        private set
 
     fun loadStackTrace(reportFile: File): LiveData<String?> {
         viewModelScope.launch(Dispatchers.IO) {
-            reportFile.runCatching {
-                CrashReportPersister().load(this).getString(ReportField.STACK_TRACE)
-            }.onFailure(Throwable::printStackTrace).getOrNull()?.also {
+            val trace = reportFile.runCatching {
+                val report = CrashReportPersister().load(this)
+                logcat = report.getString(ReportField.LOGCAT)
+                report.getString(ReportField.STACK_TRACE)
+            }.onFailure(Throwable::printStackTrace).getOrNull()
+
+            trace?.also {
                 stackTrace = it
             }?.lines()?.run {
                 filter { it.startsWith("Caused by:") }.joinToString("\n", this[0] + "\n")
@@ -43,5 +49,12 @@ class CrashViewModel : ViewModel() {
         }
 
         return _stackTrace
+    }
+
+    fun getCrashLog(): String {
+        val trace = stackTrace.orEmpty()
+        val logs = logcat.orEmpty().trim()
+        return if (logs.isEmpty()) trace else
+            "$trace\n\n==================== Logcat ====================\n$logs"
     }
 }
