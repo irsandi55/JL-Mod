@@ -70,6 +70,17 @@
     <string name="load_profile">Load profile</string>
     <string name="loading_info">loading info…</string>
     <string name="log_saved">Log has been saved</string>
+    <string name="live_log_title">LIVE LOG</string>
+    <string name="live_log_copy">Copy</string>
+    <string name="live_log_copied">Log copied to clipboard</string>
+    <string name="live_log_empty">No log entries to copy yet</string>
+    <string name="live_log_waiting">Waiting for game logs…</string>
+    <string name="live_log_started">Listening to this game's logcat</string>
+    <string name="live_log_error">Cannot read logcat: %1$s</string>
+    <string name="live_log_enlarge">Increase log panel size</string>
+    <string name="live_log_shrink">Decrease log panel size</string>
+    <string name="live_log_hide">Collapse log panel</string>
+    <string name="live_log_show">Expand log panel</string>
     <string name="mapping_dialog_key_not_specified">not specified</string>
     <string name="mapping_dialog_message">Current mapping:\n%1$s</string>
     <string name="mapping_dialog_title">Press a key</string>
