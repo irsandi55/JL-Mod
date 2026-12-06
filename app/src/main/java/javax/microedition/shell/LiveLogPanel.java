@@ -66,7 +66,7 @@ final class LiveLogPanel extends FrameLayout {
     private boolean collapsed;
     private boolean renderPending;
     private volatile boolean running;
-    private volatile Process logcatProcess;
+    private volatile java.lang.Process logcatProcess;
     private Thread readerThread;
     private TextView collapseButton;
 
@@ -166,7 +166,7 @@ final class LiveLogPanel extends FrameLayout {
 
     void stop() {
         running = false;
-        Process process = logcatProcess;
+        java.lang.Process process = logcatProcess;
         if (process != null) {
             process.destroy();
             logcatProcess = null;
@@ -185,7 +185,7 @@ final class LiveLogPanel extends FrameLayout {
                 builder.command().add("--pid=" + Process.myPid());
             }
             builder.redirectErrorStream(true);
-            Process process = builder.start();
+            java.lang.Process process = builder.start();
             logcatProcess = process;
 
             try (BufferedReader reader = new BufferedReader(
@@ -283,7 +283,7 @@ final class LiveLogPanel extends FrameLayout {
         ViewGroup.LayoutParams params = getLayoutParams();
         if (params != null) {
             params.width = panelWidth;
-            params.height = panelHeight;
+            params.height = collapsed ? dp(38) : panelHeight;
             setLayoutParams(params);
         }
     }
